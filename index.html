@@ -154,6 +154,43 @@
       border-color: #fbbf24;
       background-color: rgba(255, 251, 235, 0.5);
     }
+    .cash-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin-top: -4px;
+    }
+    .cash-hint-bar.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .cash-hint-bar.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .cash-hint-text {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .cash-hint-btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      background: #ffffff;
+      color: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .divider-top {
       padding-top: 10px;
       border-top: 1px solid #f5f5f4;
@@ -337,6 +374,10 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
     .hidden { display: none !important; }
     .modal-backdrop {
       position: fixed;
@@ -452,18 +493,23 @@
     <!-- 1. 基本資訊 -->
     <section class="card">
       <div class="shift-grid">
-        <button type="button" id="btnShiftAM" onclick="selectShift('早班')" class="shift-btn active-am">早班</button>
-        <button type="button" id="btnShiftPM" onclick="selectShift('晚班')" class="shift-btn">晚班</button>
+        <button type="button" id="btnShiftAM" onclick="onShiftChange('早班')" class="shift-btn active-am">早班</button>
+        <button type="button" id="btnShiftPM" onclick="onShiftChange('晚班')" class="shift-btn">晚班</button>
       </div>
 
       <div class="row">
         <label class="row-label">日期</label>
-        <input type="date" id="shiftDate" class="field-input left">
+        <input type="date" id="shiftDate" onchange="onDateChange()" class="field-input left">
       </div>
 
       <div class="row">
         <label class="row-label">期初本金</label>
-        <input type="number" id="initialCash" inputmode="numeric" placeholder="0" oninput="recalculate()" class="field-input">
+        <input type="number" id="initialCash" inputmode="numeric" placeholder="0" oninput="onInitialCashInput()" class="field-input">
+      </div>
+
+      <div id="initialCashHintBar" class="cash-hint-bar">
+        <span id="initialCashHintText" class="cash-hint-text">讀取前期結餘中...</span>
+        <button type="button" id="initialCashHintBtn" onclick="handleHintBtnClick()" class="cash-hint-btn">重抓</button>
       </div>
     </section>
 
@@ -533,7 +579,6 @@
               <option value="泡菜">泡菜</option>
               <option value="百事可樂">百事可樂</option>
               <option value="水">水</option>
-              
               <option value="蛋">蛋</option>
               <option value="米">米</option>
             </optgroup>
@@ -719,6 +764,7 @@
 
   <script>
     const CLOUD_URL_KEY = '21jin_cloud_webhook_url_v1';
+    const LOCAL_RECORDS_KEY = '21jin_local_shift_records_v1';
     const QUICK_EXPENSES = [
       '菜金', '火鍋料', '肉片',
       '漁匠', '東佑', '泡菜',
@@ -733,7 +779,15 @@
     let latestShareText = '';
     let adjSign = 1; // 1 for +, -1 for -
 
-    function init() {
+    // 自動帶入本金相關狀態
+    let cachedRecords = [];
+    let recordSourceType = 'none'; // 'cloud' | 'local' | 'none'
+    let autoFilledCash = null;
+    let autoFilledLabel = '';
+    let isInitialCashEdited = false;
+    let hintActionMode = 'refresh'; // 'refresh' | 'restore'
+
+    async function init() {
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -741,9 +795,9 @@
       document.getElementById('shiftDate').value = `${yyyy}-${mm}-${dd}`;
 
       if (now.getHours() > 15 || (now.getHours() === 15 && now.getMinutes() >= 30)) {
-        selectShift('晚班');
+        applyShiftUI('晚班');
       } else {
-        selectShift('早班');
+        applyShiftUI('早班');
       }
 
       const grid = document.getElementById('quickExpenseButtons');
@@ -755,14 +809,250 @@
 
       renderExpenses();
       recalculate();
+
+      // 啟動時讀取雲端（或本機快取）並自動帶入上一班本金
+      await loadRecordsAndAutoFill(false);
     }
 
-    function selectShift(shift) {
+    function applyShiftUI(shift) {
       currentShift = shift;
       const btnAM = document.getElementById('btnShiftAM');
       const btnPM = document.getElementById('btnShiftPM');
       btnAM.className = shift === '早班' ? 'shift-btn active-am' : 'shift-btn';
       btnPM.className = shift === '晚班' ? 'shift-btn active-pm' : 'shift-btn';
+    }
+
+    function onShiftChange(shift) {
+      if (currentShift === shift) return;
+      applyShiftUI(shift);
+      isInitialCashEdited = false;
+      applyAutoFillForCurrentSelection(true);
+    }
+
+    function onDateChange() {
+      isInitialCashEdited = false;
+      applyAutoFillForCurrentSelection(true);
+    }
+
+    function normalizeDateStr(dStr) {
+      if (!dStr) return '';
+      const clean = String(dStr).trim().replace(/\//g, '-');
+      const parts = clean.split('-');
+      if (parts.length !== 3) return clean;
+      const y = parts[0].padStart(4, '0');
+      const m = parts[1].padStart(2, '0');
+      const d = parts[2].padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // 將 (日期, 班別) 轉為可比較大小的數值序號：早班=1、晚班=2
+    function getShiftOrderKey(dateStr, shiftStr) {
+      const norm = normalizeDateStr(dateStr);
+      const digits = norm.replace(/-/g, '');
+      if (digits.length !== 8 || isNaN(Number(digits))) return null;
+      const rank = String(shiftStr).trim() === '晚班' ? 2 : 1;
+      return Number(digits) * 10 + rank;
+    }
+
+    function readLocalRecords() {
+      try {
+        const raw = localStorage.getItem(LOCAL_RECORDS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRecord(payload) {
+      try {
+        const arr = readLocalRecords();
+        arr.push(payload);
+        // 保留最近 60 筆即可
+        const trimmed = arr.slice(-60);
+        localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(trimmed));
+      } catch (e) {}
+    }
+
+    function mergeRecords(cloudArr, localArr) {
+      // 以雲端順序為主，補上雲端尚未同步到的本機最新紀錄
+      const combined = [...cloudArr];
+      const existingKeys = new Set(
+        cloudArr.map(r => `${normalizeDateStr(r.d || r.date)}_${String(r.s || r.shift || '').trim()}_${r.nc ?? r.nextShiftCash ?? ''}`)
+      );
+      localArr.forEach(lr => {
+        const sig = `${normalizeDateStr(lr.d || lr.date)}_${String(lr.s || lr.shift || '').trim()}_${lr.nc ?? lr.nextShiftCash ?? ''}`;
+        if (!existingKeys.has(sig)) {
+          combined.push(lr);
+        }
+      });
+      return combined;
+    }
+
+    async function loadRecordsAndAutoFill(showFeedbackToast) {
+      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+      const localArr = readLocalRecords();
+
+      setHintUI('neutral', '⏳ 正在讀取上一班結餘...', '重抓', 'refresh', true);
+
+      if (cloudUrl.startsWith('https://')) {
+        try {
+          const sep = cloudUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${cloudUrl}${sep}_t=${Date.now()}`, {
+            method: 'GET',
+            redirect: 'follow'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const cloudArr = Array.isArray(data.records) ? data.records : [];
+          cachedRecords = mergeRecords(cloudArr, localArr);
+          recordSourceType = 'cloud';
+          isInitialCashEdited = false;
+          applyAutoFillForCurrentSelection(showFeedbackToast);
+          return;
+        } catch (err) {
+          // 雲端讀取失敗時，退回使用本機快取
+          cachedRecords = localArr;
+          recordSourceType = localArr.length > 0 ? 'local' : 'none';
+          isInitialCashEdited = false;
+          applyAutoFillForCurrentSelection(false);
+          if (showFeedbackToast) {
+            showToast(localArr.length > 0 ? '雲端連線不穩，已改用本機紀錄' : '雲端連線失敗，請手動輸入本金');
+          }
+          return;
+        }
+      } else {
+        cachedRecords = localArr;
+        recordSourceType = localArr.length > 0 ? 'local' : 'none';
+        isInitialCashEdited = false;
+        applyAutoFillForCurrentSelection(showFeedbackToast);
+      }
+    }
+
+    // 往前尋找時間嚴格早於目前選擇 (date, currentShift) 的最近一筆有效紀錄（自動跨越店休日）
+    function findPreviousRecord(targetDate, targetShift) {
+      const targetKey = getShiftOrderKey(targetDate, targetShift);
+      if (targetKey === null || cachedRecords.length === 0) return null;
+
+      let bestRec = null;
+      let bestKey = -1;
+      let bestIdx = -1;
+
+      cachedRecords.forEach((rec, idx) => {
+        const d = normalizeDateStr(rec.d || rec.date);
+        const s = String(rec.s || rec.shift || '').trim();
+        const ncRaw = rec.nc !== undefined ? rec.nc : rec.nextShiftCash;
+        if (!d || !s || ncRaw === undefined || ncRaw === null || ncRaw === '') return;
+
+        const nc = Number(ncRaw);
+        if (isNaN(nc)) return;
+
+        const key = getShiftOrderKey(d, s);
+        if (key === null || key >= targetKey) return;
+
+        // 抓時間最接近的前一班；若同日同班有多次送出，取試算表最下方（最新）那一筆
+        if (key > bestKey || (key === bestKey && idx > bestIdx)) {
+          bestKey = key;
+          bestIdx = idx;
+          bestRec = { date: d, shift: s, nextCash: nc };
+        }
+      });
+
+      return bestRec;
+    }
+
+    // 檢查雲端/本機是否已有「同日期＋同班別」紀錄（防止重複送出）
+    function findSameShiftRecord(targetDate, targetShift) {
+      const targetKey = getShiftOrderKey(targetDate, targetShift);
+      if (targetKey === null || cachedRecords.length === 0) return null;
+
+      let matched = null;
+      cachedRecords.forEach(rec => {
+        const d = normalizeDateStr(rec.d || rec.date);
+        const s = String(rec.s || rec.shift || '').trim();
+        const key = getShiftOrderKey(d, s);
+        if (key === targetKey) {
+          const nc = Number(rec.nc !== undefined ? rec.nc : rec.nextShiftCash) || 0;
+          matched = { date: d, shift: s, nextCash: nc };
+        }
+      });
+      return matched;
+    }
+
+    function applyAutoFillForCurrentSelection(showFeedbackToast) {
+      const dateVal = document.getElementById('shiftDate').value;
+      const prev = findPreviousRecord(dateVal, currentShift);
+      const inp = document.getElementById('initialCash');
+
+      if (prev) {
+        autoFilledCash = prev.nextCash;
+        autoFilledLabel = `${prev.date} ${prev.shift}結餘`;
+        inp.value = prev.nextCash;
+
+        const prefixIcon = recordSourceType === 'local' ? '📱 本機帶入：' : '✅ 已帶入：';
+        setHintUI('ok', `${prefixIcon}${autoFilledLabel}（${fmt(prev.nextCash)}）`, '重抓', 'refresh', false);
+        if (showFeedbackToast) {
+          showToast(`已帶入 ${autoFilledLabel}`);
+        }
+      } else {
+        autoFilledCash = null;
+        autoFilledLabel = '';
+        inp.value = '';
+        const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+        const msg = cloudUrl
+          ? 'ℹ️ 查無更早班別紀錄，請手動輸入本金'
+          : 'ℹ️ 尚未設定雲端網址，請手動輸入本金';
+        setHintUI('neutral', msg, '重抓', 'refresh', false);
+      }
+
+      recalculate();
+    }
+
+    function onInitialCashInput() {
+      const raw = document.getElementById('initialCash').value;
+      if (autoFilledCash !== null) {
+        const currentVal = raw === '' ? null : Number(raw);
+        if (currentVal !== autoFilledCash) {
+          isInitialCashEdited = true;
+          setHintUI(
+            'warn',
+            `✏️ 已手動修改（原帶入 ${autoFilledLabel} ${fmt(autoFilledCash)}）`,
+            '還原',
+            'restore',
+            false
+          );
+        } else {
+          isInitialCashEdited = false;
+          const prefixIcon = recordSourceType === 'local' ? '📱 本機帶入：' : '✅ 已帶入：';
+          setHintUI('ok', `${prefixIcon}${autoFilledLabel}（${fmt(autoFilledCash)}）`, '重抓', 'refresh', false);
+        }
+      }
+      recalculate();
+    }
+
+    function setHintUI(tone, text, btnLabel, mode, disabled) {
+      const bar = document.getElementById('initialCashHintBar');
+      const txtEl = document.getElementById('initialCashHintText');
+      const btnEl = document.getElementById('initialCashHintBtn');
+
+      bar.className = 'cash-hint-bar' + (tone === 'ok' ? ' ok' : (tone === 'warn' ? ' warn' : ''));
+      txtEl.textContent = text;
+      btnEl.textContent = btnLabel;
+      btnEl.disabled = !!disabled;
+      hintActionMode = mode;
+    }
+
+    function handleHintBtnClick() {
+      if (hintActionMode === 'restore' && autoFilledCash !== null) {
+        document.getElementById('initialCash').value = autoFilledCash;
+        isInitialCashEdited = false;
+        const prefixIcon = recordSourceType === 'local' ? '📱 本機帶入：' : '✅ 已帶入：';
+        setHintUI('ok', `${prefixIcon}${autoFilledLabel}（${fmt(autoFilledCash)}）`, '重抓', 'refresh', false);
+        recalculate();
+        showToast('已還原為上一班結餘');
+      } else {
+        loadRecordsAndAutoFill(true);
+      }
     }
 
     function toggleMoreExpenseBox() {
@@ -957,9 +1247,27 @@
       if (!v.date) { showToast('請選擇日期'); return; }
       if (v.totalCountedCash === null) { showToast('請輸入盤點現金'); document.getElementById('boxCash').focus(); return; }
 
+      // 防呆：檢查是否已有同日期同班別紀錄，避免重複送出
+      const existingSame = findSameShiftRecord(v.date, v.shift);
+      if (existingSame) {
+        const ok = confirm(
+          `系統已有「${v.date}（${v.shift}）」的交班紀錄（下一班本金 ${fmt(existingSame.nextCash)}）。\n\n確定要再次送出並以此筆最新資料為準嗎？`
+        );
+        if (!ok) return;
+      }
+
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
       btn.textContent = '處理中...';
+
+      // 若員工手動修改了自動帶入的期初本金，自動於備註標記異動
+      let finalNote = v.shiftNote;
+      if (isInitialCashEdited && autoFilledCash !== null) {
+        const editTag = `期初本金已手動調整(${fmt(autoFilledCash)}→${fmt(v.initialCash)})`;
+        if (!finalNote.includes('期初本金已手動調整')) {
+          finalNote = finalNote ? `${finalNote}｜${editTag}` : editTag;
+        }
+      }
 
       const expLines = v.expenses.length > 0
         ? v.expenses.map(e => `• ${e.name}${e.note ? `(${e.note})` : ''}：${fmt(e.amount)}`).join('\n')
@@ -994,7 +1302,7 @@
         gb: v.giveBossCash,
         ad: v.adjustCashSigned,
         nc: v.nextShiftCash,
-        nt: v.shiftNote
+        nt: finalNote
       };
       const encodedCode = btoa(unescape(encodeURIComponent(JSON.stringify(compactPayload))));
 
@@ -1021,12 +1329,16 @@
         statusLine,
         ...adjustLines,
         `最新總金額（下一班本金）：${fmt(v.nextShiftCash)}`,
-        v.shiftNote ? `備註：${v.shiftNote}` : ''
+        finalNote ? `備註：${finalNote}` : ''
       ].filter(Boolean).join('\n');
 
       latestShareText = `${displaySummary}\n\n[21JIN_CODE:${encodedCode}]`;
 
-      const cloudUrl = localStorage.getItem(CLOUD_URL_KEY) || '';
+      // 同步寫入本機快取與記憶體清單，確保同裝置緊接著切換下一班時能立刻抓到最新金額
+      saveLocalRecord(compactPayload);
+      cachedRecords.push(compactPayload);
+
+      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
       const cloudMsgEl = document.getElementById('receiptCloudMsg');
 
       if (cloudUrl.startsWith('https://')) {
@@ -1039,7 +1351,7 @@
           });
           cloudMsgEl.textContent = '已同步上傳雲端';
         } catch (err) {
-          cloudMsgEl.textContent = '雲端連線失敗，請直接複製明細';
+          cloudMsgEl.textContent = '雲端連線失敗，已存本機並可複製明細';
         }
       } else {
         cloudMsgEl.textContent = '請複製或分享明細至 LINE';
@@ -1084,11 +1396,12 @@
       document.getElementById('cloudModal').classList.add('hidden');
     }
 
-    function saveCloudSettings() {
+    async function saveCloudSettings() {
       const val = document.getElementById('cloudUrlInput').value.trim();
       localStorage.setItem(CLOUD_URL_KEY, val);
       closeCloudSettings();
-      showToast(val ? '已儲存雲端網址' : '已清除雲端網址');
+      showToast(val ? '已儲存雲端網址，同步中...' : '已清除雲端網址');
+      await loadRecordsAndAutoFill(false);
     }
 
     function resetForm() {
@@ -1102,8 +1415,9 @@
       btn.textContent = '＋';
       btn.className = 'sign-toggle sign-plus';
       expenses = [];
+      isInitialCashEdited = false;
       renderExpenses();
-      recalculate();
+      applyAutoFillForCurrentSelection(false);
       showToast('已清空');
     }
 
