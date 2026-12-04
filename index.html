@@ -1174,6 +1174,13 @@
       const quickTakeout = Number(document.getElementById('quickTakeout').value) || 0;
       const onlinePay = Number(document.getElementById('onlinePay').value) || 0;
 
+      const denoms = [];
+      document.querySelectorAll('.denom-inp').forEach(inp => {
+        const face = Number(inp.dataset.val) || 0;
+        const amt = Number(inp.value) || 0;
+        if (face > 0) denoms.push({ face, amt });
+      });
+
       const boxCashRaw = document.getElementById('boxCash').value;
       const bagCashRaw = document.getElementById('deliveryBagCash').value;
       const hasCounted = (boxCashRaw !== '' || bagCashRaw !== '');
@@ -1215,6 +1222,7 @@
         expenses: [...expenses],
         totalExpense,
         expectedCash,
+        denoms,
         boxCash,
         deliveryBagCash,
         totalCountedCash,
@@ -1310,6 +1318,17 @@
       };
       const encodedCode = btoa(unescape(encodeURIComponent(JSON.stringify(compactPayload))));
 
+      // 緊湊雙欄排列有填金額的面額，美觀不佔版面
+      const activeDenoms = (v.denoms || []).filter(d => d.amt > 0);
+      const denomLines = [];
+      for (let i = 0; i < activeDenoms.length; i += 2) {
+        const left = `$${activeDenoms[i].face}：${fmt(activeDenoms[i].amt)}`;
+        const right = activeDenoms[i + 1]
+          ? ` ｜ $${activeDenoms[i + 1].face}：${fmt(activeDenoms[i + 1].amt)}`
+          : '';
+        denomLines.push(`  ${left}${right}`);
+      }
+
       const displaySummary = [
         `【21金 交班明細】`,
         `日期：${v.date}（${v.shift}）`,
@@ -1327,9 +1346,12 @@
         `------------------------`,
         `淨營業額：${fmt(v.netRev)}`,
         `應有現金：${fmt(v.expectedCash)}`,
-        `錢箱現金：${fmt(v.boxCash)}`,
-        `外送袋：${fmt(v.deliveryBagCash)}`,
-        `盤點總現金：${fmt(v.totalCountedCash)}`,
+        `------------------------`,
+        `現金盤點明細：`,
+        ...denomLines,
+        `• 錢箱現金：${fmt(v.boxCash)}`,
+        `• 外送袋：${fmt(v.deliveryBagCash)}`,
+        `• 盤點總現金：${fmt(v.totalCountedCash)}`,
         statusLine,
         ...adjustLines,
         `最新總金額（下一班本金）：${fmt(v.nextShiftCash)}`,
