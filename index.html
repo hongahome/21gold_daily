@@ -37,36 +37,64 @@
     .header-inner {
       max-width: 512px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .brand-badge {
       background: #ffffff;
       color: #b45309;
-      padding: 2px 10px;
+      padding: 2px 8px;
       border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-title {
+      font-size: 15px;
       font-weight: 700;
     }
     .header-btns {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
     }
     .header-btn {
       background: rgba(146, 64, 14, 0.65);
       color: #ffffff;
       border: none;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+    }
+    .header-btn-safe {
+      background: #292524;
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .header-btn-safe:active {
+      transform: scale(0.97);
     }
     .container {
       max-width: 512px;
@@ -228,6 +256,10 @@
       color: #44403c;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .more-box {
       margin-top: 10px;
@@ -237,7 +269,7 @@
       border: 1px solid #e7e5e4;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .select-box {
       width: 100%;
@@ -465,12 +497,354 @@
       padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      z-index: 60;
+      z-index: 80;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
+
+    /* ==================== 保險箱與收合存箱面額專用樣式 ==================== */
+    .operator-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .op-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #d6d3d1;
+      background: #ffffff;
+      color: #57534e;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .op-btn.active {
+      background: #292524;
+      border-color: #292524;
+      color: #fde68a;
+    }
+    .deposit-box-card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #57534e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+    }
+    .stepper-face {
+      font-weight: 700;
+      color: #292524;
+      font-size: 15px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .stepper-stock {
+      font-size: 12px;
+      font-weight: 600;
+      color: #78716c;
+    }
+    .stepper-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      color: #292524;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .step-btn.plus {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+    .step-inp {
+      width: 48px;
+      height: 32px;
+      text-align: center;
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      color: #1c1917;
+    }
+    .step-inp:focus {
+      outline: none;
+      border-color: #d97706;
+    }
+    .mini-tag {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* 右側滑出保險箱獨立抽屜 */
+    .safe-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      z-index: 55;
+    }
+    .safe-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #f5f5f4;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.22);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .safe-drawer.open {
+      transform: translateX(0);
+    }
+    .safe-drawer-header {
+      background: #1c1917;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .safe-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: #292524;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .safe-sync-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      background: #292524;
+      color: #fde68a;
+      cursor: pointer;
+    }
+    .safe-cloud-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      color: #57534e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .safe-cloud-pill.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .safe-cloud-pill.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .safe-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .safe-board {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .safe-split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .safe-split-pill {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .safe-stock-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .safe-stock-cell {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .safe-stock-cell.low {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+    .safe-stock-face {
+      font-size: 12px;
+      font-weight: 700;
+      color: #78716c;
+    }
+    .safe-stock-cnt {
+      font-size: 15px;
+      font-weight: 900;
+      color: #1c1917;
+    }
+    .safe-stock-cell.low .safe-stock-cnt {
+      color: #e11d48;
+    }
+    .safe-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .safe-tab {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #e7e5e4;
+      background: #ffffff;
+      color: #57534e;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .safe-tab.active {
+      border-color: #d97706;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .safe-panel {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .safe-status-bar {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      background: #f5f5f4;
+      color: #78716c;
+    }
+    .safe-status-bar.ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .safe-status-bar.err {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+    .safe-action-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: #292524;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .safe-action-btn:disabled {
+      background: #d6d3d1;
+      color: #78716c;
+      cursor: not-allowed;
+    }
+    .safe-log-item {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .safe-undo-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -479,9 +853,12 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-badge">21金</span>
-        <span>員工交班對帳</span>
+        <span class="brand-title">員工交班對帳</span>
       </div>
       <div class="header-btns">
+        <button type="button" onclick="openSafeDrawer()" class="header-btn-safe" title="保險箱管理（店長／語軒／朱）">
+          <span>🏦 保險箱</span>
+        </button>
         <button type="button" onclick="resetForm()" class="header-btn">清空</button>
         <button type="button" onclick="openCloudSettings()" class="header-btn">雲端</button>
       </div>
@@ -564,7 +941,7 @@
 
       <div>
         <button type="button" onclick="toggleMoreExpenseBox()" class="more-btn">
-          更多項目 / 自訂 <span id="moreExpArrow">▼</span>
+          <span>更多項目 / 自訂</span> <span id="moreExpArrow">▼</span>
         </button>
 
         <div id="moreExpenseBox" class="more-box hidden">
@@ -666,23 +1043,41 @@
         </div>
       </div>
 
-      <!-- 預設收起的本金調整 / 給店長區塊 -->
+      <!-- 預設收起的「存保險箱(給店長) / 本金調整」區塊 -->
       <div>
         <button type="button" onclick="togglePostAdjustBox()" class="more-btn">
-          本金調整 / 給店長 <span id="postAdjustArrow">▼</span>
+          <span>存保險箱(給店長) / 本金調整</span>
+          <span id="postAdjustSummaryTag" class="mini-tag hidden">$0</span>
+          <span id="postAdjustArrow">▼</span>
         </button>
 
         <div id="postAdjustBox" class="more-box hidden">
-          <div class="row">
-            <label class="row-label">給店長</label>
-            <input type="number" id="giveBossCash" inputmode="numeric" placeholder="0" oninput="recalculate()" class="field-input text-rose">
+          <!-- A. 存保險箱 / 給店長（選面額張數，送出自動同步進保險箱與雲端） -->
+          <div class="deposit-box-card">
+            <div class="sub-label">
+              <span style="color:#92400e; font-size:14px;">📦 存保險箱 / 給店長（選張數）</span>
+              <span id="giveBossTotalLabel" style="color:#be123c; font-size:16px; font-weight:900;">$0</span>
+            </div>
+
+            <div class="operator-group" id="handoverSafeOpGroup"></div>
+
+            <div class="stepper-list" id="handoverDepositRows"></div>
+
+            <div style="font-size:12px; color:#78716c; line-height:1.4;">
+              送出交班時自動從下一班本金扣除，並同步加入雲端保險箱各面額庫存。
+            </div>
           </div>
 
-          <div class="row">
-            <label class="row-label">換錢/調整</label>
-            <div style="display:flex; gap:8px; width:100%;">
-              <button type="button" id="adjSignBtn" onclick="toggleAdjSign()" class="sign-toggle sign-plus">＋</button>
-              <input type="number" id="adjustCash" inputmode="numeric" placeholder="0" oninput="recalculate()" class="field-input">
+          <!-- B. 換錢 / 本金調整 -->
+          <div class="deposit-box-card">
+            <div class="sub-label">
+              <span>⚖️ 本金調整（有動用或補回本金才填）</span>
+            </div>
+            <div class="row">
+              <div style="display:flex; gap:8px; width:100%;">
+                <button type="button" id="adjSignBtn" onclick="toggleAdjSign()" class="sign-toggle sign-minus">－</button>
+                <input type="number" id="adjustCash" inputmode="numeric" placeholder="0" oninput="recalculate()" class="field-input">
+              </div>
             </div>
           </div>
         </div>
@@ -706,6 +1101,109 @@
       <button type="button" id="submitBtn" onclick="submitHandover()" class="submit-btn">確認送出交班</button>
     </div>
   </div>
+
+  <!-- ==================== 右上角隱藏式「保險箱管理抽屜」（僅限：店長、語軒、朱） ==================== -->
+  <div id="safeBackdrop" onclick="closeSafeDrawer()" class="safe-backdrop hidden"></div>
+  <aside id="safeDrawer" class="safe-drawer">
+    <div class="safe-drawer-header">
+      <div>
+        <div style="font-weight:800; font-size:16px; color:#fde68a;">🏦 保險箱現金管理</div>
+        <div style="font-size:12px; color:#a8a29e;">雲端同步 • 不列入交班明細</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" onclick="refreshSafeFromCloud(true)" class="safe-sync-btn">🔄 同步</button>
+        <button type="button" onclick="closeSafeDrawer()" class="safe-close-btn">✕</button>
+      </div>
+    </div>
+
+    <div class="safe-drawer-body">
+      <div id="safeCloudStatusPill" class="safe-cloud-pill">
+        <span id="safeCloudStatusText">📱 本機模式（設定雲端網址後可跨手機同步）</span>
+      </div>
+
+      <!-- 授權經手人切換（僅限店長、語軒、朱） -->
+      <div class="safe-board" style="padding:10px 12px; gap:6px;">
+        <div style="font-size:12px; font-weight:700; color:#78716c;">經手人</div>
+        <div class="operator-group" id="drawerSafeOpGroup"></div>
+      </div>
+
+      <!-- 保險箱庫存看板 -->
+      <div class="safe-board">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span style="font-size:13px; font-weight:700; color:#57534e;">保險箱目前總額</span>
+          <span id="safeGrandTotal" style="font-size:22px; font-weight:900; color:#1c1917;">$0</span>
+        </div>
+
+        <div class="safe-split-row">
+          <div class="safe-split-pill">
+            <span style="color:#78716c;">鈔票</span>
+            <span id="safeBillsTotal" style="color:#1c1917;">$0</span>
+          </div>
+          <div class="safe-split-pill">
+            <span style="color:#78716c;">零錢</span>
+            <span id="safeCoinsTotal" style="color:#b45309;">$0</span>
+          </div>
+        </div>
+
+        <div class="safe-stock-grid" id="safeStockGrid"></div>
+      </div>
+
+      <!-- 四大功能切換 -->
+      <div class="safe-tabs">
+        <button type="button" id="safeTab-exchange" onclick="switchSafeTab('exchange')" class="safe-tab active">↔ 換零錢</button>
+        <button type="button" id="safeTab-in" onclick="switchSafeTab('in')" class="safe-tab">＋ 存入</button>
+        <button type="button" id="safeTab-out" onclick="switchSafeTab('out')" class="safe-tab">－ 取出</button>
+        <button type="button" id="safeTab-audit" onclick="switchSafeTab('audit')" class="safe-tab">⚙️ 校正</button>
+      </div>
+
+      <!-- 面板 1：換零錢（全自由面額互換） -->
+      <div id="safePanel-exchange" class="safe-panel">
+        <div class="sub-label">
+          <span style="color:#047857;">1. 放進保險箱（任意面額）</span>
+          <span id="exInTotalLabel" style="color:#047857; font-weight:900;">$0</span>
+        </div>
+        <div class="stepper-list" id="exInList"></div>
+
+        <div class="sub-label" style="margin-top:4px;">
+          <span style="color:#be123c;">2. 從保險箱拿出（任意面額）</span>
+          <span id="exOutTotalLabel" style="color:#be123c; font-weight:900;">$0</span>
+        </div>
+        <div class="stepper-list" id="exOutList"></div>
+
+        <div id="exStatusBar" class="safe-status-bar">請選擇放進與拿出的張數／枚數</div>
+        <button type="button" id="exConfirmBtn" onclick="submitSafeExchange()" disabled class="safe-action-btn">確認完成換錢</button>
+      </div>
+
+      <!-- 面板 2 & 3：單向存入 / 取出 -->
+      <div id="safePanel-single" class="safe-panel hidden">
+        <div class="sub-label">
+          <span id="singlePanelTitle">＋ 存入保險箱</span>
+          <span id="singleTotalLabel" style="font-weight:900; color:#1c1917;">$0</span>
+        </div>
+        <div class="stepper-list" id="singleDenomList"></div>
+        <input type="text" id="singleSafeNote" placeholder="備註（選填，例：補零錢、收走大鈔）" class="field-input left" style="font-weight:600; font-size:14px; padding:8px 12px;">
+        <button type="button" id="singleConfirmBtn" onclick="submitSafeSingle()" class="safe-action-btn">確認儲存紀錄</button>
+      </div>
+
+      <!-- 面板 4：盤點校正 -->
+      <div id="safePanel-audit" class="safe-panel hidden">
+        <div class="sub-label">
+          <span>⚙️ 直接設定目前保險箱實際數量</span>
+          <span id="auditTotalLabel" style="font-weight:900; color:#92400e;">$0</span>
+        </div>
+        <div class="stepper-list" id="auditDenomList"></div>
+        <button type="button" id="auditConfirmBtn" onclick="submitSafeAudit()" class="safe-action-btn" style="background:#d97706;">儲存盤點校正</button>
+      </div>
+
+      <!-- 保險箱最近紀錄（僅保留於抽屜內） -->
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+        <div style="font-size:13px; font-weight:700; color:#78716c; display:flex; justify-content:space-between; align-items:center;">
+          <span>保險箱最近紀錄（不進交班明細）</span>
+        </div>
+        <div id="safeHistoryContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </aside>
 
   <!-- 彈窗 1：輸入支出金額 -->
   <div id="expenseModal" class="modal-backdrop hidden">
@@ -768,6 +1266,12 @@
   <script>
     const CLOUD_URL_KEY = '21jin_cloud_webhook_url_v1';
     const LOCAL_RECORDS_KEY = '21jin_local_shift_records_v1';
+    const SAFE_STATE_KEY = '21jin_safe_box_state_v1';
+
+    // 僅限接觸保險箱的三位人員
+    const SAFE_OPERATORS = ['店長', '語軒', '朱'];
+    const SAFE_DENOMS = [1000, 500, 100, 50, 10];
+
     const QUICK_EXPENSES = [
       '菜金', '火鍋料', '肉片',
       '漁匠', '東佑', '泡菜',
@@ -781,17 +1285,35 @@
     let expenses = [];
     let pendingExpName = '';
     let latestShareText = '';
-    let adjSign = 1; // 1 for +, -1 for -
+    let adjSign = -1; // 預設「－」（從本金拿錢出來）
+
+    // 交班表底部收合區：存保險箱(給店長)各面額張數
+    let handoverDepositCounts = { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 };
+
+    // 保險箱獨立狀態
+    let safeState = {
+      operator: '店長',
+      stock: { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 },
+      history: [], // { id, time, operator, type, desc, delta, prevStock, shiftId }
+      updatedAt: 0
+    };
+    let activeSafeTab = 'exchange';
+    let exInCounts = { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 };
+    let exOutCounts = { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 };
+    let singleCounts = { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 };
+    let auditCounts = { 1000: 0, 500: 0, 100: 0, 50: 0, 10: 0 };
 
     // 自動帶入本金相關狀態
     let cachedRecords = [];
-    let recordSourceType = 'none'; // 'cloud' | 'local' | 'none'
+    let recordSourceType = 'none';
     let autoFilledCash = null;
     let autoFilledLabel = '';
     let isInitialCashEdited = false;
-    let hintActionMode = 'refresh'; // 'refresh' | 'restore'
+    let hintActionMode = 'refresh';
 
     async function init() {
+      loadSafeState();
+
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -811,13 +1333,642 @@
         </button>
       `).join('');
 
+      renderSafeOperators();
+      renderHandoverDepositRows();
       renderExpenses();
       recalculate();
+      renderSafeDrawerAll();
 
-      // 啟動時讀取雲端（或本機快取）並自動帶入上一班本金
       await loadRecordsAndAutoFill(false);
     }
 
+    // ==================== 保險箱狀態存取、雲端同步與渲染 ====================
+    function loadSafeState() {
+      try {
+        const raw = localStorage.getItem(SAFE_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.stock) {
+            SAFE_DENOMS.forEach(d => {
+              safeState.stock[d] = Math.max(0, Number(parsed.stock[d]) || 0);
+            });
+          }
+          if (parsed && SAFE_OPERATORS.includes(parsed.operator)) {
+            safeState.operator = parsed.operator;
+          }
+          if (parsed && Array.isArray(parsed.history)) {
+            safeState.history = parsed.history.slice(0, 40);
+          }
+          if (parsed && parsed.updatedAt) {
+            safeState.updatedAt = Number(parsed.updatedAt) || 0;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveSafeState() {
+      try {
+        safeState.history = safeState.history.slice(0, 40);
+        localStorage.setItem(SAFE_STATE_KEY, JSON.stringify(safeState));
+      } catch (e) {}
+    }
+
+    function setSafeCloudBanner(tone, msg) {
+      const pill = document.getElementById('safeCloudStatusPill');
+      const txt = document.getElementById('safeCloudStatusText');
+      if (!pill || !txt) return;
+      pill.className = 'safe-cloud-pill' + (tone === 'ok' ? ' ok' : (tone === 'warn' ? ' warn' : ''));
+      txt.textContent = msg;
+    }
+
+    function applyCloudSafePayload(cloudSafe) {
+      if (!cloudSafe || typeof cloudSafe !== 'object') return false;
+      if (!cloudSafe.stock) return false;
+
+      // 若雲端尚未初始化（updatedAt 為 0 且本機已有庫存），保留本機並主動推上雲端
+      const cloudTs = Number(cloudSafe.updatedAt) || 0;
+      const localTotal = sumDenomCounts(safeState.stock);
+      if (cloudTs === 0 && safeState.history.length > 0 && localTotal > 0) {
+        pushSafeActionToCloud({
+          record_type: 'safe_action',
+          op: 'sync_snapshot',
+          operator: safeState.operator,
+          stock: { ...safeState.stock },
+          history: safeState.history.slice(0, 40),
+          updatedAt: Date.now()
+        });
+        setSafeCloudBanner('ok', '☁️ 已將本機現有保險箱庫存上傳至雲端');
+        return true;
+      }
+
+      SAFE_DENOMS.forEach(d => {
+        safeState.stock[d] = Math.max(0, Number(cloudSafe.stock[d]) || 0);
+      });
+      if (Array.isArray(cloudSafe.history)) {
+        safeState.history = cloudSafe.history.slice(0, 40);
+      }
+      safeState.updatedAt = cloudTs || Date.now();
+      saveSafeState();
+      if (activeSafeTab === 'audit') {
+        SAFE_DENOMS.forEach(d => { auditCounts[d] = safeState.stock[d]; });
+      }
+      renderSafeDrawerAll();
+      setSafeCloudBanner('ok', '☁️ 已與雲端同步最新保險箱庫存');
+      return true;
+    }
+
+    async function refreshSafeFromCloud(showToastMsg) {
+      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+      if (!cloudUrl.startsWith('https://')) {
+        setSafeCloudBanner('neutral', '📱 尚未設定雲端網址（僅存於本機）');
+        if (showToastMsg) showToast('請先於右上角「雲端」設定網址');
+        return;
+      }
+
+      setSafeCloudBanner('neutral', '⏳ 正在從雲端同步保險箱...');
+      try {
+        const sep = cloudUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${cloudUrl}${sep}_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.safe) {
+          applyCloudSafePayload(data.safe);
+          if (showToastMsg) showToast('已同步最新雲端保險箱');
+        } else {
+          setSafeCloudBanner('warn', '⚠️ 雲端腳本尚未更新保險箱版（目前暫存本機）');
+          if (showToastMsg) showToast('請更新 Google 試算表的 Apps Script 程式碼');
+        }
+      } catch (err) {
+        setSafeCloudBanner('warn', '⚠️ 雲端連線不穩，目前顯示本機快取');
+        if (showToastMsg) showToast('雲端連線失敗，顯示本機快取');
+      }
+    }
+
+    async function pushSafeActionToCloud(actionPayload) {
+      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+      if (!cloudUrl.startsWith('https://')) {
+        setSafeCloudBanner('neutral', '📱 已存於本機（未設定雲端網址）');
+        return false;
+      }
+
+      setSafeCloudBanner('neutral', '⏳ 正在同步保險箱至雲端...');
+      try {
+        // 使用 text/plain 避免 CORS preflight，同時在後端做原子加減更新並讀取最新狀態
+        const res = await fetch(cloudUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(actionPayload)
+        });
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data && data.safe) {
+            applyCloudSafePayload(data.safe);
+            return true;
+          }
+        }
+        // 若瀏覽器因跨網域跳轉無法直讀 POST 回應，改用 no-cors 送出後再 GET 拉回最新結果
+        throw new Error('Fallback refresh');
+      } catch (err) {
+        try {
+          await fetch(cloudUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(actionPayload)
+          });
+          setTimeout(() => { refreshSafeFromCloud(false); }, 800);
+          setSafeCloudBanner('ok', '☁️ 已送出雲端同步');
+          return true;
+        } catch (e2) {
+          setSafeCloudBanner('warn', '⚠️ 雲端上傳失敗，已先保存在本機');
+          return false;
+        }
+      }
+    }
+
+    function selectSafeOperator(name) {
+      if (!SAFE_OPERATORS.includes(name)) return;
+      safeState.operator = name;
+      saveSafeState();
+      renderSafeOperators();
+    }
+
+    function renderSafeOperators() {
+      const html = SAFE_OPERATORS.map(name => `
+        <button type="button" onclick="selectSafeOperator('${name}')" class="op-btn ${safeState.operator === name ? 'active' : ''}">
+          ${name}
+        </button>
+      `).join('');
+      const el1 = document.getElementById('handoverSafeOpGroup');
+      const el2 = document.getElementById('drawerSafeOpGroup');
+      if (el1) el1.innerHTML = html;
+      if (el2) el2.innerHTML = html;
+    }
+
+    function sumDenomCounts(countsObj) {
+      return SAFE_DENOMS.reduce((s, d) => s + (Number(countsObj[d]) || 0) * d, 0);
+    }
+
+    function unitOf(d) {
+      return d >= 100 ? '張' : '枚';
+    }
+
+    function formatDenomBreakdown(countsObj, signPrefix) {
+      const parts = [];
+      SAFE_DENOMS.forEach(d => {
+        const c = Number(countsObj[d]) || 0;
+        if (c > 0) {
+          parts.push(`$${d}×${c}${unitOf(d)}`);
+        }
+      });
+      return parts.length ? (signPrefix ? `${signPrefix} ` : '') + parts.join('、') : '';
+    }
+
+    // ==================== 交班頁收合區：存保險箱 / 給店長 ====================
+    function renderHandoverDepositRows() {
+      const container = document.getElementById('handoverDepositRows');
+      if (!container) return;
+      container.innerHTML = SAFE_DENOMS.map(d => {
+        const cnt = Number(handoverDepositCounts[d]) || 0;
+        return `
+          <div class="stepper-row">
+            <div class="stepper-face">
+              <span>$${d}</span>
+              <span class="stepper-stock">${d >= 100 ? '鈔票' : '硬幣'}</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" onclick="stepHandoverDeposit(${d}, -1)" class="step-btn">－</button>
+              <input type="number" inputmode="numeric" min="0" value="${cnt || ''}" placeholder="0"
+                oninput="inputHandoverDeposit(${d}, this.value)" class="step-inp">
+              <button type="button" onclick="stepHandoverDeposit(${d}, 1)" class="step-btn plus">＋</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepHandoverDeposit(denom, delta) {
+      handoverDepositCounts[denom] = Math.max(0, (Number(handoverDepositCounts[denom]) || 0) + delta);
+      renderHandoverDepositRows();
+      recalculate();
+    }
+
+    function inputHandoverDeposit(denom, rawVal) {
+      const v = Math.max(0, Math.floor(Number(rawVal) || 0));
+      handoverDepositCounts[denom] = v;
+      recalculate();
+    }
+
+    // ==================== 右上角保險箱獨立抽屜操作 ====================
+    function openSafeDrawer() {
+      document.getElementById('safeBackdrop').classList.remove('hidden');
+      document.getElementById('safeDrawer').classList.add('open');
+      if (activeSafeTab === 'audit') {
+        SAFE_DENOMS.forEach(d => { auditCounts[d] = safeState.stock[d]; });
+      }
+      renderSafeDrawerAll();
+      // 每次打開保險箱抽屜時，自動向雲端拉取最新庫存（確保語軒、朱、店長不同手機同步）
+      refreshSafeFromCloud(false);
+    }
+
+    function closeSafeDrawer() {
+      document.getElementById('safeDrawer').classList.remove('open');
+      document.getElementById('safeBackdrop').classList.add('hidden');
+    }
+
+    function switchSafeTab(tab) {
+      activeSafeTab = tab;
+      ['exchange', 'in', 'out', 'audit'].forEach(t => {
+        const btn = document.getElementById(`safeTab-${t}`);
+        if (btn) btn.className = t === tab ? 'safe-tab active' : 'safe-tab';
+      });
+
+      document.getElementById('safePanel-exchange').classList.toggle('hidden', tab !== 'exchange');
+      document.getElementById('safePanel-single').classList.toggle('hidden', tab !== 'in' && tab !== 'out');
+      document.getElementById('safePanel-audit').classList.toggle('hidden', tab !== 'audit');
+
+      if (tab === 'in' || tab === 'out') {
+        SAFE_DENOMS.forEach(d => { singleCounts[d] = 0; });
+        document.getElementById('singleSafeNote').value = '';
+        document.getElementById('singlePanelTitle').textContent = tab === 'in'
+          ? '＋ 存入保險箱（補零錢／放鈔票）'
+          : '－ 從保險箱取出（收走大鈔／領用）';
+      } else if (tab === 'audit') {
+        SAFE_DENOMS.forEach(d => { auditCounts[d] = safeState.stock[d]; });
+      }
+      renderSafeDrawerAll();
+    }
+
+    function renderSafeDrawerAll() {
+      const s = safeState.stock;
+      const billsTotal = s[1000] * 1000 + s[500] * 500 + s[100] * 100;
+      const coinsTotal = s[50] * 50 + s[10] * 10;
+      const grandTotal = billsTotal + coinsTotal;
+
+      document.getElementById('safeGrandTotal').textContent = fmt(grandTotal);
+      document.getElementById('safeBillsTotal').textContent = fmt(billsTotal);
+      document.getElementById('safeCoinsTotal').textContent = fmt(coinsTotal);
+
+      document.getElementById('safeStockGrid').innerHTML = SAFE_DENOMS.map(d => {
+        const cnt = s[d] || 0;
+        const isLow = grandTotal > 0 && ((d === 100 && cnt < 5) || (d === 50 && cnt < 10) || (d === 10 && cnt < 20));
+        return `
+          <div class="safe-stock-cell ${isLow ? 'low' : ''}">
+            <div class="safe-stock-face">$${d}</div>
+            <div class="safe-stock-cnt">${cnt}<span style="font-size:11px; font-weight:600; margin-left:1px;">${unitOf(d)}</span></div>
+          </div>
+        `;
+      }).join('');
+
+      renderSafeExchangePanel();
+      renderSafeSinglePanel();
+      renderSafeAuditPanel();
+      renderSafeHistoryList();
+    }
+
+    function renderSafeExchangePanel() {
+      const buildRows = (obj, side) => SAFE_DENOMS.map(d => {
+        const cnt = Number(obj[d]) || 0;
+        const stockHint = side === 'out' ? `(剩 ${safeState.stock[d]}${unitOf(d)})` : '';
+        return `
+          <div class="stepper-row">
+            <div class="stepper-face">
+              <span>$${d}</span>
+              <span class="stepper-stock">${stockHint}</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" onclick="stepSafeEx('${side}', ${d}, -1)" class="step-btn">－</button>
+              <input type="number" inputmode="numeric" min="0" value="${cnt || ''}" placeholder="0"
+                oninput="inputSafeEx('${side}', ${d}, this.value)" class="step-inp">
+              <button type="button" onclick="stepSafeEx('${side}', ${d}, 1)" class="step-btn plus">＋</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('exInList').innerHTML = buildRows(exInCounts, 'in');
+      document.getElementById('exOutList').innerHTML = buildRows(exOutCounts, 'out');
+
+      updateSafeExchangeStatusOnly();
+    }
+
+    function updateSafeExchangeStatusOnly() {
+      const inSum = sumDenomCounts(exInCounts);
+      const outSum = sumDenomCounts(exOutCounts);
+      document.getElementById('exInTotalLabel').textContent = fmt(inSum);
+      document.getElementById('exOutTotalLabel').textContent = fmt(outSum);
+
+      const bar = document.getElementById('exStatusBar');
+      const btn = document.getElementById('exConfirmBtn');
+
+      let overStockDenom = null;
+      SAFE_DENOMS.forEach(d => {
+        if ((Number(exOutCounts[d]) || 0) > (safeState.stock[d] || 0)) {
+          overStockDenom = d;
+        }
+      });
+
+      if (overStockDenom !== null) {
+        bar.className = 'safe-status-bar err';
+        bar.textContent = `$${overStockDenom} 庫存不足（僅剩 ${safeState.stock[overStockDenom]}${unitOf(overStockDenom)}）`;
+        btn.disabled = true;
+      } else if (inSum === 0 && outSum === 0) {
+        bar.className = 'safe-status-bar';
+        bar.textContent = '請選擇放進與拿出的張數／枚數';
+        btn.disabled = true;
+      } else if (inSum === outSum) {
+        bar.className = 'safe-status-bar ok';
+        bar.textContent = `✓ 兩邊金額一致（${fmt(inSum)}），可確認換錢`;
+        btn.disabled = false;
+      } else {
+        const diff = inSum - outSum;
+        bar.className = 'safe-status-bar err';
+        bar.textContent = diff > 0
+          ? `放進比拿出多 ${fmt(diff)}，請再選要拿出的零錢`
+          : `拿出比放進多 ${fmt(Math.abs(diff))}，請補放鈔票或減少拿出`;
+        btn.disabled = true;
+      }
+    }
+
+    function stepSafeEx(side, denom, delta) {
+      const target = side === 'in' ? exInCounts : exOutCounts;
+      const next = Math.max(0, (Number(target[denom]) || 0) + delta);
+      if (side === 'out' && next > safeState.stock[denom]) {
+        showToast(`保險箱 $${denom} 只剩 ${safeState.stock[denom]}${unitOf(denom)}`);
+        return;
+      }
+      target[denom] = next;
+      renderSafeExchangePanel();
+    }
+
+    function inputSafeEx(side, denom, rawVal) {
+      const target = side === 'in' ? exInCounts : exOutCounts;
+      target[denom] = Math.max(0, Math.floor(Number(rawVal) || 0));
+      updateSafeExchangeStatusOnly();
+    }
+
+    async function submitSafeExchange() {
+      const inSum = sumDenomCounts(exInCounts);
+      const outSum = sumDenomCounts(exOutCounts);
+      if (inSum <= 0 || inSum !== outSum) return;
+
+      for (const d of SAFE_DENOMS) {
+        if ((Number(exOutCounts[d]) || 0) > safeState.stock[d]) {
+          showToast(`$${d} 庫存不足`);
+          return;
+        }
+      }
+
+      const prevStock = { ...safeState.stock };
+      const delta = {};
+      SAFE_DENOMS.forEach(d => {
+        const net = (Number(exInCounts[d]) || 0) - (Number(exOutCounts[d]) || 0);
+        safeState.stock[d] += net;
+        delta[d] = net;
+      });
+
+      const inText = formatDenomBreakdown(exInCounts, '');
+      const outText = formatDenomBreakdown(exOutCounts, '');
+      const txItem = {
+        id: 'tx_' + Date.now(),
+        time: getShortTimestamp(),
+        operator: safeState.operator,
+        type: '換零錢',
+        desc: `放進 ${inText} ➔ 拿出 ${outText}（${fmt(inSum)}）`,
+        delta,
+        prevStock
+      };
+      safeState.history.unshift(txItem);
+      safeState.updatedAt = Date.now();
+
+      SAFE_DENOMS.forEach(d => { exInCounts[d] = 0; exOutCounts[d] = 0; });
+      saveSafeState();
+      renderSafeDrawerAll();
+      showToast('已完成換零錢');
+
+      await pushSafeActionToCloud({
+        record_type: 'safe_action',
+        op: 'delta',
+        tx: txItem
+      });
+    }
+
+    function renderSafeSinglePanel() {
+      const isOut = activeSafeTab === 'out';
+      document.getElementById('singleDenomList').innerHTML = SAFE_DENOMS.map(d => {
+        const cnt = Number(singleCounts[d]) || 0;
+        return `
+          <div class="stepper-row">
+            <div class="stepper-face">
+              <span>$${d}</span>
+              <span class="stepper-stock">(現有 ${safeState.stock[d]}${unitOf(d)})</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" onclick="stepSafeSingle(${d}, -1)" class="step-btn">－</button>
+              <input type="number" inputmode="numeric" min="0" value="${cnt || ''}" placeholder="0"
+                oninput="inputSafeSingle(${d}, this.value)" class="step-inp">
+              <button type="button" onclick="stepSafeSingle(${d}, 1)" class="step-btn plus">＋</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('singleTotalLabel').textContent = (isOut ? '-' : '+') + fmt(sumDenomCounts(singleCounts));
+    }
+
+    function stepSafeSingle(denom, delta) {
+      const next = Math.max(0, (Number(singleCounts[denom]) || 0) + delta);
+      if (activeSafeTab === 'out' && next > safeState.stock[denom]) {
+        showToast(`保險箱 $${denom} 只剩 ${safeState.stock[denom]}${unitOf(denom)}`);
+        return;
+      }
+      singleCounts[denom] = next;
+      renderSafeSinglePanel();
+    }
+
+    function inputSafeSingle(denom, rawVal) {
+      singleCounts[denom] = Math.max(0, Math.floor(Number(rawVal) || 0));
+      const isOut = activeSafeTab === 'out';
+      document.getElementById('singleTotalLabel').textContent = (isOut ? '-' : '+') + fmt(sumDenomCounts(singleCounts));
+    }
+
+    async function submitSafeSingle() {
+      const total = sumDenomCounts(singleCounts);
+      if (total <= 0) { showToast('請先選擇面額數量'); return; }
+      const isOut = activeSafeTab === 'out';
+
+      if (isOut) {
+        for (const d of SAFE_DENOMS) {
+          if ((Number(singleCounts[d]) || 0) > safeState.stock[d]) {
+            showToast(`保險箱 $${d} 庫存不足`);
+            return;
+          }
+        }
+      }
+
+      const prevStock = { ...safeState.stock };
+      const delta = {};
+      SAFE_DENOMS.forEach(d => {
+        const c = Number(singleCounts[d]) || 0;
+        const signed = isOut ? -c : c;
+        safeState.stock[d] += signed;
+        delta[d] = signed;
+      });
+
+      const note = document.getElementById('singleSafeNote').value.trim();
+      const breakdown = formatDenomBreakdown(singleCounts, '');
+      const txItem = {
+        id: 'tx_' + Date.now(),
+        time: getShortTimestamp(),
+        operator: safeState.operator,
+        type: isOut ? '取出' : '存入',
+        desc: `${note ? note + '：' : ''}${breakdown}（${isOut ? '-' : '+'}${fmt(total)}）`,
+        delta,
+        prevStock
+      };
+      safeState.history.unshift(txItem);
+      safeState.updatedAt = Date.now();
+
+      SAFE_DENOMS.forEach(d => { singleCounts[d] = 0; });
+      document.getElementById('singleSafeNote').value = '';
+      saveSafeState();
+      renderSafeDrawerAll();
+      showToast(isOut ? '已記錄從保險箱取出' : '已記錄存入保險箱');
+
+      await pushSafeActionToCloud({
+        record_type: 'safe_action',
+        op: 'delta',
+        tx: txItem
+      });
+    }
+
+    function renderSafeAuditPanel() {
+      document.getElementById('auditDenomList').innerHTML = SAFE_DENOMS.map(d => {
+        const cnt = Number(auditCounts[d]) || 0;
+        return `
+          <div class="stepper-row">
+            <div class="stepper-face">
+              <span>$${d}</span>
+              <span class="stepper-stock">實際${unitOf(d)}數</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" onclick="stepSafeAudit(${d}, -1)" class="step-btn">－</button>
+              <input type="number" inputmode="numeric" min="0" value="${cnt}" placeholder="0"
+                oninput="inputSafeAudit(${d}, this.value)" class="step-inp">
+              <button type="button" onclick="stepSafeAudit(${d}, 1)" class="step-btn plus">＋</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('auditTotalLabel').textContent = fmt(sumDenomCounts(auditCounts));
+    }
+
+    function stepSafeAudit(denom, delta) {
+      auditCounts[denom] = Math.max(0, (Number(auditCounts[denom]) || 0) + delta);
+      renderSafeAuditPanel();
+    }
+
+    function inputSafeAudit(denom, rawVal) {
+      auditCounts[denom] = Math.max(0, Math.floor(Number(rawVal) || 0));
+      document.getElementById('auditTotalLabel').textContent = fmt(sumDenomCounts(auditCounts));
+    }
+
+    async function submitSafeAudit() {
+      const prevStock = { ...safeState.stock };
+      const nextStock = {};
+      SAFE_DENOMS.forEach(d => {
+        const v = Math.max(0, Number(auditCounts[d]) || 0);
+        safeState.stock[d] = v;
+        nextStock[d] = v;
+      });
+      const total = sumDenomCounts(safeState.stock);
+      const breakdown = formatDenomBreakdown(safeState.stock, '') || '全數歸零';
+
+      const txItem = {
+        id: 'tx_' + Date.now(),
+        time: getShortTimestamp(),
+        operator: safeState.operator,
+        type: '盤點校正',
+        desc: `校正後總額 ${fmt(total)}（${breakdown}）`,
+        prevStock
+      };
+      safeState.history.unshift(txItem);
+      safeState.updatedAt = Date.now();
+
+      saveSafeState();
+      switchSafeTab('exchange');
+      showToast('已更新保險箱實際庫存');
+
+      await pushSafeActionToCloud({
+        record_type: 'safe_action',
+        op: 'audit',
+        stock: nextStock,
+        tx: txItem
+      });
+    }
+
+    async function undoLatestSafeTx() {
+      if (safeState.history.length === 0) return;
+      const latest = safeState.history[0];
+      if (!confirm(`確定撤銷這筆「${latest.operator} - ${latest.type}」紀錄並還原庫存嗎？`)) return;
+
+      if (latest.prevStock) {
+        SAFE_DENOMS.forEach(d => {
+          safeState.stock[d] = Math.max(0, Number(latest.prevStock[d]) || 0);
+        });
+      } else if (latest.delta) {
+        SAFE_DENOMS.forEach(d => {
+          safeState.stock[d] = Math.max(0, (safeState.stock[d] || 0) - (Number(latest.delta[d]) || 0));
+        });
+      }
+      safeState.history.shift();
+      safeState.updatedAt = Date.now();
+      saveSafeState();
+      renderSafeDrawerAll();
+      showToast('已撤銷並還原保險箱庫存');
+
+      await pushSafeActionToCloud({
+        record_type: 'safe_action',
+        op: 'undo',
+        txId: latest.id
+      });
+    }
+
+    function renderSafeHistoryList() {
+      const container = document.getElementById('safeHistoryContainer');
+      if (safeState.history.length === 0) {
+        container.innerHTML = `<div class="safe-log-item" style="color:#a8a29e; font-size:13px; text-align:center;">尚無紀錄（首次使用可點「⚙️ 校正」設定初始數量）</div>`;
+        return;
+      }
+      container.innerHTML = safeState.history.slice(0, 15).map((item, idx) => `
+        <div class="safe-log-item">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:800; color:#1c1917;">
+              ${escapeHtml(item.operator)} • <span style="color:#b45309;">${escapeHtml(item.type)}</span>
+            </span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12px; color:#78716c;">${escapeHtml(item.time)}</span>
+              ${idx === 0 ? `<button type="button" onclick="undoLatestSafeTx()" class="safe-undo-btn">撤銷</button>` : ''}
+            </div>
+          </div>
+          <div style="font-size:13px; color:#44403c; line-height:1.4;">${escapeHtml(item.desc)}</div>
+        </div>
+      `).join('');
+    }
+
+    function getShortTimestamp() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    // ==================== 原本交班對帳核心邏輯 ====================
     function applyShiftUI(shift) {
       currentShift = shift;
       const btnAM = document.getElementById('btnShiftAM');
@@ -849,7 +2000,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    // 將 (日期, 班別) 轉為可比較大小的數值序號：早班=1、晚班=2
     function getShiftOrderKey(dateStr, shiftStr) {
       const norm = normalizeDateStr(dateStr);
       const digits = norm.replace(/-/g, '');
@@ -872,14 +2022,12 @@
       try {
         const arr = readLocalRecords();
         arr.push(payload);
-        // 保留最近 60 筆即可
         const trimmed = arr.slice(-60);
         localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(trimmed));
       } catch (e) {}
     }
 
     function mergeRecords(cloudArr, localArr) {
-      // 以雲端順序為主，補上雲端尚未同步到的本機最新紀錄
       const combined = [...cloudArr];
       const existingKeys = new Set(
         cloudArr.map(r => `${normalizeDateStr(r.d || r.date)}_${String(r.s || r.shift || '').trim()}_${r.nc ?? r.nextShiftCash ?? ''}`)
@@ -912,13 +2060,21 @@
           cachedRecords = mergeRecords(cloudArr, localArr);
           recordSourceType = 'cloud';
           isInitialCashEdited = false;
+
+          // 同步讀取雲端回傳的保險箱狀態
+          if (data && data.safe) {
+            applyCloudSafePayload(data.safe);
+          } else {
+            setSafeCloudBanner('warn', '⚠️ 雲端腳本尚未更新保險箱版（目前暫存本機）');
+          }
+
           applyAutoFillForCurrentSelection(showFeedbackToast);
           return;
         } catch (err) {
-          // 雲端讀取失敗時，退回使用本機快取
           cachedRecords = localArr;
           recordSourceType = localArr.length > 0 ? 'local' : 'none';
           isInitialCashEdited = false;
+          setSafeCloudBanner('warn', '⚠️ 雲端連線不穩，目前顯示本機快取');
           applyAutoFillForCurrentSelection(false);
           if (showFeedbackToast) {
             showToast(localArr.length > 0 ? '雲端連線不穩，已改用本機紀錄' : '雲端連線失敗，請手動輸入本金');
@@ -929,11 +2085,11 @@
         cachedRecords = localArr;
         recordSourceType = localArr.length > 0 ? 'local' : 'none';
         isInitialCashEdited = false;
+        setSafeCloudBanner('neutral', '📱 尚未設定雲端網址（僅存於本機）');
         applyAutoFillForCurrentSelection(showFeedbackToast);
       }
     }
 
-    // 往前尋找時間嚴格早於目前選擇 (date, currentShift) 的最近一筆有效紀錄（自動跨越店休日）
     function findPreviousRecord(targetDate, targetShift) {
       const targetKey = getShiftOrderKey(targetDate, targetShift);
       if (targetKey === null || cachedRecords.length === 0) return null;
@@ -954,7 +2110,6 @@
         const key = getShiftOrderKey(d, s);
         if (key === null || key >= targetKey) return;
 
-        // 抓時間最接近的前一班；若同日同班有多次送出，取試算表最下方（最新）那一筆
         if (key > bestKey || (key === bestKey && idx > bestIdx)) {
           bestKey = key;
           bestIdx = idx;
@@ -965,7 +2120,6 @@
       return bestRec;
     }
 
-    // 檢查雲端/本機是否已有「同日期＋同班別」紀錄（防止重複送出）
     function findSameShiftRecord(targetDate, targetShift) {
       const targetKey = getShiftOrderKey(targetDate, targetShift);
       if (targetKey === null || cachedRecords.length === 0) return null;
@@ -1188,7 +2342,8 @@
       const deliveryBagCash = Number(bagCashRaw) || 0;
       const totalCountedCash = hasCounted ? (boxCash + deliveryBagCash) : null;
 
-      const giveBossCash = Number(document.getElementById('giveBossCash').value) || 0;
+      // 存保險箱 / 給店長金額由面額張數自動加總
+      const giveBossCash = sumDenomCounts(handoverDepositCounts);
       const adjustCashRaw = Number(document.getElementById('adjustCash').value) || 0;
       const adjustCashSigned = adjustCashRaw * adjSign;
 
@@ -1241,6 +2396,19 @@
       document.getElementById('expectedCashDisplay').textContent = fmt(v.expectedCash);
       document.getElementById('actualCashDisplay').textContent = v.totalCountedCash === null ? '未輸入' : fmt(v.totalCountedCash);
       document.getElementById('nextShiftCashDisplay').textContent = fmt(v.nextShiftCash);
+      document.getElementById('giveBossTotalLabel').textContent = v.giveBossCash > 0 ? `-${fmt(v.giveBossCash)}` : '$0';
+
+      // 更新收合按鈕上的小提示標籤
+      const tagEl = document.getElementById('postAdjustSummaryTag');
+      if (v.giveBossCash > 0 || v.adjustCashSigned !== 0) {
+        const parts = [];
+        if (v.giveBossCash > 0) parts.push(`存箱-${fmt(v.giveBossCash)}`);
+        if (v.adjustCashSigned !== 0) parts.push(`本金${v.adjustCashSigned > 0 ? '+' : '-'}${fmt(Math.abs(v.adjustCashSigned))}`);
+        tagEl.textContent = parts.join(' ');
+        tagEl.classList.remove('hidden');
+      } else {
+        tagEl.classList.add('hidden');
+      }
 
       const banner = document.getElementById('diffBanner');
       if (v.totalCountedCash === null) {
@@ -1254,12 +2422,54 @@
       }
     }
 
+    function syncHandoverDepositToLocalSafe(shiftId, giveBossCash) {
+      // 若同一班重複送出，先回沖上一次同班別寫入保險箱的張數，避免重複累加
+      const prevSameIdx = safeState.history.findIndex(h => h.shiftId === shiftId);
+      if (prevSameIdx !== -1) {
+        const oldTx = safeState.history[prevSameIdx];
+        if (oldTx.delta) {
+          SAFE_DENOMS.forEach(d => {
+            safeState.stock[d] = Math.max(0, (safeState.stock[d] || 0) - (Number(oldTx.delta[d]) || 0));
+          });
+        }
+        safeState.history.splice(prevSameIdx, 1);
+      }
+
+      let depositTx = null;
+      if (giveBossCash > 0) {
+        const prevStock = { ...safeState.stock };
+        const delta = {};
+        SAFE_DENOMS.forEach(d => {
+          const c = Number(handoverDepositCounts[d]) || 0;
+          safeState.stock[d] += c;
+          delta[d] = c;
+        });
+
+        const breakdown = formatDenomBreakdown(handoverDepositCounts, '');
+        depositTx = {
+          id: 'tx_' + Date.now(),
+          shiftId,
+          time: getShortTimestamp(),
+          operator: safeState.operator,
+          type: '交班存箱',
+          desc: `${shiftId.replace('_', ' ')} 存入：${breakdown}（+${fmt(giveBossCash)}）`,
+          delta,
+          prevStock
+        };
+        safeState.history.unshift(depositTx);
+      }
+
+      safeState.updatedAt = Date.now();
+      saveSafeState();
+      renderSafeDrawerAll();
+      return depositTx;
+    }
+
     async function submitHandover() {
       const v = getFormValues();
       if (!v.date) { showToast('請選擇日期'); return; }
       if (v.totalCountedCash === null) { showToast('請輸入盤點現金'); document.getElementById('boxCash').focus(); return; }
 
-      // 防呆：檢查是否已有同日期同班別紀錄，避免重複送出
       const existingSame = findSameShiftRecord(v.date, v.shift);
       if (existingSame) {
         const ok = confirm(
@@ -1272,7 +2482,9 @@
       btn.disabled = true;
       btn.textContent = '處理中...';
 
-      // 若員工手動修改了自動帶入的期初本金，自動於備註標記異動
+      // 同步把本班「存保險箱/給店長」的各面額張數寫入本機保險箱，並產生隨交班包一起送上雲端的 sd 欄位
+      const depositTx = syncHandoverDepositToLocalSafe(v.shiftId, v.giveBossCash);
+
       let finalNote = v.shiftNote;
       if (isInitialCashEdited && autoFilledCash !== null) {
         const editTag = `期初本金已手動調整(${fmt(autoFilledCash)}→${fmt(v.initialCash)})`;
@@ -1289,11 +2501,14 @@
         ? '對帳結果：吻合'
         : (v.diff > 0 ? `對帳結果：溢收 +${fmt(v.diff)}` : `對帳結果：短少 -${fmt(Math.abs(v.diff))}`);
 
+      // 最終明細完全不顯示保險箱動向；僅在實際從錢箱/本金拿錢出來（或調整本金）時顯示扣除項
       const adjustLines = [];
-      if (v.giveBossCash > 0) adjustLines.push(`給店長：-${fmt(v.giveBossCash)}`);
+      if (v.giveBossCash > 0) {
+        adjustLines.push(`給店長：-${fmt(v.giveBossCash)}`);
+      }
       if (v.adjustCashSigned !== 0) {
         const prefix = v.adjustCashSigned > 0 ? '+' : '-';
-        adjustLines.push(`換錢/調整：${prefix}${fmt(Math.abs(v.adjustCashSigned))}`);
+        adjustLines.push(`本金調整：${prefix}${fmt(Math.abs(v.adjustCashSigned))}`);
       }
 
       const compactPayload = {
@@ -1316,9 +2531,21 @@
         nc: v.nextShiftCash,
         nt: finalNote
       };
+
+      // 夾帶保險箱交班存入資訊給雲端試算表同步更新（即使當班改為 $0 也會通知雲端回沖舊同班紀錄）
+      const cloudPostBody = {
+        ...compactPayload,
+        safe_deposit: {
+          shiftId: v.shiftId,
+          giveBossCash: v.giveBossCash,
+          operator: safeState.operator,
+          counts: { ...handoverDepositCounts },
+          tx: depositTx
+        }
+      };
+
       const encodedCode = btoa(unescape(encodeURIComponent(JSON.stringify(compactPayload))));
 
-      // 緊湊雙欄排列有填金額的面額，美觀不佔版面
       const activeDenoms = (v.denoms || []).filter(d => d.amt > 0);
       const denomLines = [];
       for (let i = 0; i < activeDenoms.length; i += 2) {
@@ -1360,7 +2587,6 @@
 
       latestShareText = `${displaySummary}\n\n[21JIN_CODE:${encodedCode}]`;
 
-      // 同步寫入本機快取與記憶體清單，確保同裝置緊接著切換下一班時能立刻抓到最新金額
       saveLocalRecord(compactPayload);
       cachedRecords.push(compactPayload);
 
@@ -1373,9 +2599,12 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(compactPayload)
+            body: JSON.stringify(cloudPostBody)
           });
-          cloudMsgEl.textContent = '已同步上傳雲端';
+          cloudMsgEl.textContent = v.giveBossCash > 0
+            ? '已同步上傳雲端（含保險箱庫存）'
+            : '已同步上傳雲端';
+          setTimeout(() => { refreshSafeFromCloud(false); }, 900);
         } catch (err) {
           cloudMsgEl.textContent = '雲端連線失敗，已存本機並可複製明細';
         }
@@ -1431,15 +2660,17 @@
     }
 
     function resetForm() {
-      if (!confirm('確定清空目前數字？')) return;
-      ['initialCash', 'storeDineIn', 'dineInDiscount', 'quickDineIn', 'storeTakeout', 'quickTakeout', 'onlinePay', 'boxCash', 'deliveryBagCash', 'giveBossCash', 'adjustCash', 'shiftNote'].forEach(id => {
+      if (!confirm('確定清空目前交班數字？（保險箱庫存不會被清空）')) return;
+      ['initialCash', 'storeDineIn', 'dineInDiscount', 'quickDineIn', 'storeTakeout', 'quickTakeout', 'onlinePay', 'boxCash', 'deliveryBagCash', 'adjustCash', 'shiftNote'].forEach(id => {
         document.getElementById(id).value = '';
       });
       document.querySelectorAll('.denom-inp').forEach(inp => inp.value = '');
-      adjSign = 1;
+      SAFE_DENOMS.forEach(d => { handoverDepositCounts[d] = 0; });
+      renderHandoverDepositRows();
+      adjSign = -1;
       const btn = document.getElementById('adjSignBtn');
-      btn.textContent = '＋';
-      btn.className = 'sign-toggle sign-plus';
+      btn.textContent = '－';
+      btn.className = 'sign-toggle sign-minus';
       expenses = [];
       isInitialCashEdited = false;
       renderExpenses();
